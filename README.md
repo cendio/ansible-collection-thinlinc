@@ -43,6 +43,12 @@ ansible-galaxy collection install git+https://github.com/cendio/ansible-collecti
     - role: cendio.thinlinc.desktop
       vars:
         desktop_envs: ["mate"]
+  tasks:
+    - name: Set the master hostname
+      cendio.thinlinc.config:
+        path: /vsmagent/master_hostname
+        value: "{{ groups['thinlinc_masters'][0] }}"
+      notify: Restart vsmagent
 ```
 
 ## Roles
@@ -52,6 +58,12 @@ ansible-galaxy collection install git+https://github.com/cendio/ansible-collecti
 | [common](roles/common/README.md) | Tasks which are generally useful for all ThinLinc servers |
 | [desktop](roles/desktop/README.md) | Installs and configures supported desktop environments |
 | [gpu](roles/gpu/README.md) | Configures ThinLinc servers for use with a GPU |
+
+## Modules
+
+| Module | Description |
+|--------|-------------|
+| [config](plugins/modules/config.py) | Sets and removes ThinLinc server configuration parameters via Hiveconf |
 
 ## License
 
